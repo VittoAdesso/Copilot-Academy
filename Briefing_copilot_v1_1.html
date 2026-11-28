@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía rápida de Copilot | Centro de Formación · IMA Ibérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --surface: #ffffff;
+      --surface-2: #f3f4f6;
+      --ink: #14151a;
+      --ink-soft: #3f4654;
+      --muted: #6b7280;
+      --border: #e7e9ee;
+      --accent: #6429e3;
+      --accent-soft: #efeaff;
+      --dark: #15161c;
+      --dark-2: #1d1f29;
+      --grad: linear-gradient(100deg, #12b6c9 0%, #2f6bf6 34%, #7c4dff 64%, #ec4899 100%);
+      --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --maxw: 1080px;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(20, 21, 26, .04), 0 8px 24px -16px rgba(20, 21, 26, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .topbar {
+      height: 5px;
+      background: var(--grad);
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 6.2vw, 62px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      margin: 0 0 22px;
+      max-width: 18ch;
+    }
+
+    .hero h1 .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(17px, 2.1vw, 20px);
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+
+    .lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 30px;
+    }
+
+    .pill {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+
+    .pill:hover {
+      border-color: #cdd2db;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Generic section ---------- */
+    section {
+      padding: 44px 0;
+    }
+
+    .sec-eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(25px, 3.4vw, 34px);
+      line-height: 1.12;
+      letter-spacing: -.015em;
+      margin: 0 0 16px;
+    }
+
+    .sec-intro {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 65ch;
+      margin: 0 0 8px;
+    }
+
+    /* ---------- Why-change band ---------- */
+    .why {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .why-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+    }
+
+    .why-card p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .why-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    /* ---------- Pull quote ---------- */
+    .quote {
+      padding: 52px 0;
+    }
+
+    .quote blockquote {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(22px, 3.3vw, 32px);
+      line-height: 1.28;
+      letter-spacing: -.015em;
+      max-width: 24ch;
+    }
+
+    .quote .hl {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .quote .src {
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: var(--font-body);
+    }
+
+    /* ---------- Areas grid ---------- */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 2px 4px rgba(20, 21, 26, .05), 0 16px 36px -18px rgba(20, 21, 26, .28);
+      border-color: #dfe3ea;
+    }
+
+    .card .ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card .ico svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      margin: 0 0 3px;
+      line-height: 1.2;
+    }
+
+    .card .role {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--grad);
+    }
+
+    .card li b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Featured card */
+    .card.feat {
+      grid-column: span 2;
+      border: 1px solid #ddd6f7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.feat::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad);
+    }
+
+    .card.feat .ico {
+      background: var(--grad);
+      color: #fff;
+    }
+
+    .card.feat .feat-tag {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card.feat ul {
+      margin-top: 4px;
+    }
+
+    /* ---------- Objections (dark) ---------- */
+    .myths {
+      background: var(--dark);
+      color: #e9eaf0;
+      border-radius: 24px;
+      margin: 8px auto;
+      padding: 48px 0;
+    }
+
+    .myths .wrap {
+      max-width: var(--maxw);
+    }
+
+    .myths .sec-eyebrow {
+      color: #b69bff;
+    }
+
+    .myths h2 {
+      color: #fff;
+    }
+
+    .myths .sec-intro {
+      color: #b9bcc8;
+    }
+
+    .myth-list {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .myth {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+      align-items: start;
+      padding: 22px 0;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .myth:first-child {
+      border-top: none;
+    }
+
+    .myth .m-q {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    .myth .m-q .lbl {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #7e8398;
+      margin-bottom: 7px;
+    }
+
+    .myth .m-a {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #cdd0db;
+    }
+
+    .myth .m-a .lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      width: fit-content;
+    }
+
+    .myth .m-a b {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ---------- Limits ---------- */
+    .limits ul {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .limits li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .limits li b {
+      color: var(--ink);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 15px;
+    }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      padding: 56px 0 24px;
+    }
+
+    .cta-box {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      background: var(--grad);
+      filter: blur(70px);
+      opacity: .5;
+      border-radius: 50%;
+    }
+
+    .cta-box h2 {
+      color: #fff;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      position: relative;
+      color: #c6c9d4;
+      font-size: 16.5px;
+      max-width: 58ch;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .cta-box p b {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 34px 0 60px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .foot .dot {
+      color: var(--border);
+      margin: 0 8px;
+    }
+
+    .foot .sig {
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+    }
+
+    .foot .sig b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .vbadge {
+      margin-left: 11px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 12px;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: .01em;
+    }
+
+    .fdate {
+      margin-left: 11px;
+      color: var(--muted);
+    }
+
+    /* ---------- Print button ---------- */
+    .print-btn {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      z-index: 50;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+
+    .print-btn:hover {
+      border-color: #cdd2db;
+      transform: translateY(-1px);
+    }
+
+    .print-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:860px) {
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .areas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card.feat {
+        grid-column: span 2;
+      }
+
+      .myth {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .limits ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width:560px) {
+      .hero {
+        padding: 48px 0 32px;
+      }
+
+      .areas-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card.feat {
+        grid-column: span 1;
+      }
+
+      .cta-box {
+        padding: 32px 24px;
+      }
+
+      .print-btn span {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- Print ---------- */
+    @media print {
+      :root {
+        --bg: #fff;
+      }
+
+      body {
+        font-size: 11pt;
+      }
+
+      .print-btn {
+        display: none;
+      }
+
+      .topbar {
+        height: 4px;
+      }
+
+      .card,
+      .limits li {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .myths,
+      .cta-box {
+        background: #15161c !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+
+      section {
+        padding: 22px 0;
+      }
+
+      .myths {
+        border-radius: 12px;
+      }
+
+      a[href] {
+        text-decoration: none;
+        color: inherit;
+      }
+    }
+
+    .wrap {
+      max-width: none;
+      padding-inline: clamp(16px, 3vw, 96px)
+    }
+
+    .masthead {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .mast-inner,
+    .mast-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .mast-inner {
+      min-height: 70px;
+      padding-block: 10px
+    }
+
+    .brand {
+      display: grid;
+      line-height: 1.26;
+      gap: 3px
+    }
+
+    .brand span {
+      color: var(--ink-soft);
+      font-size: .82rem
+    }
+
+    .mast-actions .pill,
+    .mast-actions .print-btn,
+    .index .pill,
+    .next {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center
+    }
+
+    .mast-actions .print-btn {
+      position: static;
+      box-shadow: none
+    }
+
+    .mast-actions .print-btn span {
+      display: inline
+    }
+
+    .hero {
+      margin: clamp(16px, 2.4vw, 36px) clamp(16px, 3vw, 96px) 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 68px) 0
+    }
+
+    .hero h1 {
+      max-width: none;
+      font-size: clamp(34px, 5.3vw, 76px)
+    }
+
+    .hero .lead {
+      max-width: 66ch;
+      margin-bottom: 12px
+    }
+
+    .hero .index {
+      margin-top: 18px
+    }
+
+    .why-grid,
+    .areas-grid,
+    .checks {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 1.4vw, 32px)
+    }
+
+    .card.feat {
+      grid-column: auto
+    }
+
+    .card.feat .feat-tag {
+      position: static;
+      align-self: flex-start;
+      order: -1;
+      margin-bottom: 12px
+    }
+
+    .card {
+      min-width: 0;
+      padding: clamp(18px, 2vw, 34px);
+      overflow-wrap: anywhere
+    }
+
+    .card ul,
+    .why-card p {
+      max-width: 68ch
+    }
+
+    .why-card,
+    .example {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2vw, 28px)
+    }
+
+    .example {
+      margin-top: 18px;
+      border-inline-start: 4px solid var(--accent)
+    }
+
+    .example p {
+      max-width: 80ch;
+      margin: 5px 0 0;
+      color: var(--ink-soft)
+    }
+
+    .myths {
+      padding: clamp(20px, 4vw, 48px);
+      margin: 0
+    }
+
+    .checks {
+      display: grid
+    }
+
+    .checks h3 {
+      margin: 0 0 5px;
+      color: #fff;
+      line-height: 1.25
+    }
+
+    .checks p {
+      max-width: 52ch;
+      margin: 0;
+      color: #cdd0db
+    }
+
+    .cta-box .next {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-block: 22px
+    }
+
+    .foot strong {
+      color: var(--ink)
+    }
+
+    @media(min-width:1500px) {
+      .areas-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+      }
+
+      .card.feat {
+        grid-column: span 2
+      }
+    }
+
+    @media(max-width:950px) {
+      .areas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:700px) {
+
+      .why-grid,
+      .checks {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .areas-grid {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      section {
+        padding: 28px 0
+      }
+
+      .mast-actions {
+        gap: 8px
+      }
+
+      .mast-actions .pill,
+      .mast-actions .print-btn {
+        padding: 6px 10px
+      }
+
+      .hero {
+        border-radius: 18px
+      }
+    }
+
+    @media print {
+
+      .masthead,
+      .index,
+      .next {
+        display: none !important
+      }
+
+      .hero {
+        padding: 15px 0;
+        margin: 0
+      }
+
+      .wrap {
+        padding-inline: 0
+      }
+
+      .hero .wrap {
+        padding-inline: 16px
+      }
+
+      .myths,
+      .cta-box {
+        break-inside: avoid
+      }
+
+      .areas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar"></div>
+
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="brand"><strong>IMA Ibérica</strong><span>DSI · IA y Automatización</span></div>
+      <button class="print-btn" onclick="window.print()" type="button" aria-label="Imprimir o guardar como PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        <span>Imprimir / PDF</span>
+      </button></nav>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Centro de Formación · Empieza aquí</p>
+        <h1>Guía rápida de <span class="grad">Copilot</span></h1>
+        <p class="lead">Descubre cómo usar Microsoft 365 Copilot en tareas cotidianas: resumir correos y reuniones,
+          preparar borradores o explorar datos. Esta guía está pensada para todas las áreas de IMA Ibérica.</p>
+        <nav class="index" aria-label="Secciones de la guía">
+          <a class="pill" href="#primer-paso">Tu primera tarea</a>
+          <a class="pill" href="#areas">Ejemplos por aplicación</a>
+          <a class="pill" href="#revisar">Antes de usar la respuesta</a>
+        </nav>
+      </div>
+    </header>
+    <section class="why" id="primer-paso" aria-labelledby="inicio-titulo">
+      <div class="wrap">
+        <p class="sec-eyebrow">Qué te aporta</p>
+        <h2 id="inicio-titulo">Prueba Copilot con una tarea real</h2>
+        <p class="sec-intro">Elige una tarea que ya hagas en tu trabajo. No necesitas aprender todas las aplicaciones
+          para empezar.</p>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-num" aria-hidden="true">1</span>
+            <h3>Elige una tarea</h3>
+            <p>Empieza por un correo largo, unas notas de reunión o un documento que quieras resumir.</p>
+          </article>
+          <article class="why-card"><span class="why-num" aria-hidden="true">2</span>
+            <h3>Pide un resultado concreto</h3>
+            <p>Indica qué quieres obtener, en qué formato y qué información debe tener en cuenta.</p>
+          </article>
+          <article class="why-card"><span class="why-num" aria-hidden="true">3</span>
+            <h3>Revisa antes de compartir</h3>
+            <p>Compara la respuesta con el original, corrige lo necesario y pide ajustes si el primer resultado no te
+              sirve.</p>
+          </article>
+        </div>
+        <div class="example"><strong>Ejemplo listo para copiar</strong>
+          <p>Resume este hilo en cinco puntos. Separa las decisiones de los pendientes. Si el hilo no indica responsable
+            o fecha, escribe «No especificado».</p>
+        </div>
+      </div>
+    </section>
+    <section id="areas">
+      <div class="wrap">
+        <p class="sec-eyebrow">Casos de uso</p>
+        <h2>Qué puedes hacer en cada aplicación</h2>
+        <p class="sec-intro">Elige la herramienta que ya usas y toma uno de estos ejemplos como punto de partida.</p>
+
+        <div class="areas-grid">
+
+          <!-- Outlook -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m2 6 10 7L22 6" />
+              </svg></div>
+            <h3>Outlook</h3>
+            <p class="role">Correo y agenda</p>
+            <ul>
+              <li><b>Resume un hilo:</b> separa las decisiones, las preguntas y los pendientes.</li>
+              <li><b>Prepara una respuesta:</b> pide un borrador breve con el tono que necesitas.</li>
+              <li><b>Identifica el siguiente paso:</b> pide una lista de compromisos que aparezcan en el hilo.</li>
+            </ul>
+          </article>
+
+          <!-- Teams -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 11a4 4 0 1 0-4-4" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M3 21v-2a6 6 0 0 1 6-6 6 6 0 0 1 6 6v2" />
+                <path d="M21 21v-2a5 5 0 0 0-3-4.5" />
+              </svg></div>
+            <h3>Teams</h3>
+            <p class="role">Reuniones</p>
+            <ul>
+              <li><b>Sintetiza una reunión:</b> pide los temas principales y los acuerdos a partir de la información
+                disponible.</li>
+              <li><b>Prepara el seguimiento:</b> separa tareas, responsables y fechas que se hayan mencionado.</li>
+              <li><b>Aclara un punto:</b> pregunta qué se dijo sobre un tema si tienes acceso al contenido de la
+                reunión.</li>
+            </ul>
+          </article>
+
+          <!-- SharePoint -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-7.5l-2-2H4a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1Z" />
+                <circle cx="12" cy="13.5" r="1.6" />
+                <path d="M9 13.5h-.5M15 13.5h.5" />
+              </svg></div>
+            <h3>SharePoint</h3>
+            <p class="role">Documentos y procedimientos</p>
+            <ul>
+              <li><b>Localiza una indicación:</b> pregunta qué dice un procedimiento al que tienes acceso.</li>
+              <li><b>Resume un documento:</b> pide los puntos clave y la sección donde aparecen.</li>
+              <li><b>Compara documentos:</b> indica cuáles usar y qué diferencias te interesa identificar.</li>
+            </ul>
+          </article>
+
+          <!-- Word -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8M8 17h5" />
+              </svg></div>
+            <h3>Word</h3>
+            <p class="role">Documentos</p>
+            <ul>
+              <li><b>Crea un primer borrador:</b> convierte tus notas en un texto con secciones claras.</li>
+              <li><b>Ajusta el tono:</b> prepara una versión más breve o adecuada para otro destinatario.</li>
+              <li><b>Extrae lo esencial:</b> pide un resumen y comprueba que mantenga los matices importantes.</li>
+            </ul>
+          </article>
+
+          <!-- Excel -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+              </svg></div>
+            <h3>Excel</h3>
+            <p class="role">Datos</p>
+            <ul>
+              <li><b>Explora tus datos:</b> pregunta qué categorías subieron o bajaron en un período.</li>
+              <li><b>Redacta una fórmula:</b> describe el cálculo y pide una explicación para poder revisarlo.</li>
+              <li><b>Elige una visualización:</b> pide una sugerencia de gráfico para comparar los resultados.</li>
+            </ul>
+          </article>
+
+          <!-- PowerPoint -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="1.5" />
+                <path d="M12 16v4M8 20h8" />
+                <path d="M7 11l2.5-2.5L12 11l3.5-4" />
+              </svg></div>
+            <h3>PowerPoint</h3>
+            <p class="role">Presentaciones</p>
+            <ul>
+              <li><b>Prepara un esquema:</b> organiza el contenido de un informe en diapositivas.</li>
+              <li><b>Adapta el mensaje:</b> ajusta el énfasis según lo que necesita saber la audiencia.</li>
+              <li><b>Simplifica el contenido:</b> reduce cada diapositiva a su idea principal.</li>
+            </ul>
+          </article>
+
+          <!-- Imágenes -->
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.8" />
+                <path d="m21 15-5-5L5 21" />
+              </svg></div>
+            <h3>Imágenes y diseño</h3>
+            <p class="role">Creatividad visual</p>
+            <ul>
+              <li><b>Explora conceptos:</b> describe la imagen que necesitas para una presentación.</li>
+              <li><b>Prueba variantes:</b> compara estilos o composiciones antes de elegir.</li>
+              <li><b>Revisa el resultado:</b> comprueba que la imagen represente bien el mensaje.</li>
+            </ul>
+          </article>
+
+          <!-- Copilot Chat (featured) -->
+          <article class="card feat">
+            <span class="feat-tag">Primeras consultas</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z" />
+                <path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" />
+              </svg></div>
+            <h3>Copilot Chat</h3>
+            <p class="role">Consultas y borradores</p>
+            <ul>
+              <li><b>Empieza con una pregunta:</b> pide un resumen, un borrador o alternativas para una tarea concreta.
+              </li>
+              <li><b>Añade contexto:</b> proporciona la referencia adecuada si tu configuración permite usarla.</li>
+              <li><b>Afina la respuesta:</b> pide que cambie el formato, reduzca la extensión o separe los hechos de las
+                propuestas.</li>
+            </ul>
+          </article>
+
+          <!-- Agentes (featured) -->
+          <article class="card feat">
+            <span class="feat-tag">Ruta avanzada</span>
+            <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="8" width="16" height="11" rx="2.5" />
+                <path d="M12 8V4M12 4h-1.5M12 4h1.5" />
+                <circle cx="9" cy="13" r="1" />
+                <circle cx="15" cy="13" r="1" />
+                <path d="M9.5 16.5h5" />
+              </svg></div>
+            <h3>Agentes (Copilot Studio)</h3>
+            <p class="role">Asistentes especializados</p>
+            <ul>
+              <li><b>Detecta una necesidad repetida:</b> por ejemplo, responder preguntas sobre un procedimiento.</li>
+              <li><b>Delimita el alcance:</b> identifica qué debe responder el agente y con qué fuentes.</li>
+              <li><b>Profundiza cuando lo necesites:</b> la ruta avanzada desarrolla la creación de agentes.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="limits" id="revisar" aria-labelledby="revisar-titulo">
+      <div class="wrap">
+        <div class="myths">
+          <p class="sec-eyebrow">Buenas prácticas</p>
+          <h2 id="revisar-titulo">Antes de usar la respuesta</h2>
+          <div class="checks">
+            <article>
+              <h3>Verifica la información</h3>
+              <p>Contrasta cifras, fechas, acuerdos y nombres con la fuente original.</p>
+            </article>
+            <article>
+              <h3>Usa solo el contexto necesario</h3>
+              <p>Comparte únicamente la información que puedas usar para esa tarea y respeta las normas internas.</p>
+            </article>
+            <article>
+              <h3>Parte de lo que tienes habilitado</h3>
+              <p>Las funciones disponibles pueden variar según la licencia, la configuración, los permisos y el
+                contenido al que tengas acceso.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta" aria-labelledby="seguir-titulo">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2 id="seguir-titulo">Siguiente paso: aprende con más ejemplos</h2>
+          <p>Cuando hayas probado una tarea simple, continúa con la guía principal para practicar por aplicación y
+            explorar casos de tu área.</p>
+          <a class="pill next" href="archivo/DesdeCero_copilot.html">Abrir la guía desde cero</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><strong>Vittorio ADESSO</strong><br>DSI · IA y Automatización | IMA Ibérica</div>
+      <div>Centro de Formación · Guía rápida <span class="vbadge">v1.1</span></div>
+    </div>
+  </footer>
+</body>
+
+</html>
