@@ -1,4 +1,4 @@
-# Centro de Formación | IMA Ibérica (Microsoft 365 Copilot)
+# Centro de Formación Copilot | IMA Ibérica (Microsoft 365 Copilot)
 
 Portal web autocontenido diseñado para guiar a los equipos de **IMA Ibérica** en el aprendizaje y adopción de **Microsoft 365 Copilot**, desde los primeros pasos hasta la creación de agentes avanzados.
 
