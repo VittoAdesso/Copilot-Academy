@@ -984,6 +984,33 @@
       font-size: 14px;
     }
 
+    #backToTop {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent, #6366f1);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #backToTop:hover {
+      transform: translateY(-4px);
+    }
+
     /* Practice */
     .practice-grid {
       display: grid;
@@ -1070,7 +1097,7 @@
     }
 
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       --grad: linear-gradient(100deg, #12b6c9 0%, #2f6bf6 34%, #7c4dff 64%, #ec4899 100%);
       --bg: #15161c;
       --bg-elev: #191b25;
@@ -1404,9 +1431,10 @@
   </style>
 </head>
 
-<body data-theme="dark">
-  <a class="skip-link" href="#contenido">Ir al contenido</a>
+<body data-theme="light">
 
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <button id="backToTop">↑</button>
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -3137,15 +3165,14 @@
     <footer>
       <p id="foot-vigencia"
         style="background:rgba(255,177,61,0.1); border-left:3px solid #ffb13d; border-radius:8px; padding:12px 16px; margin-bottom:18px; color:var(--text); font-size:13.5px; line-height:1.6;">
-        <strong>Vigencia del contenido.</strong> La versión original de la guía registra una revisión del 21 de junio de
-        2026. Esta edición adapta el diseño y la orientación formativa. Para confirmar disponibilidad, requisitos o
-        licencias, consulta el módulo oficial enlazado y la configuración de tu organización.
+        <strong>Esta edición adapta el diseño y la orientación formativa. Para confirmar disponibilidad, requisitos o
+          licencias, consulta el módulo oficial enlazado y la configuración de tu organización.</strong>
       </p>
       <span class="section-label">Siguiente paso opcional</span>
       <p>Si necesitas crear agentes o automatizar tareas, continúa con la ruta avanzada. Si solo quieres practicar el
         uso diario de Copilot, puedes volver a los ejemplos por área.</p>
       <nav class="footer-actions" aria-label="Continuar la formación"><a class="nav-pill available"
-          href="archivo/Especialista_copilot.html">Abrir ruta avanzada</a></nav>
+          href="Especialista_copilot_V1.2.html">Abrir ruta avanzada</a></nav>
       <div class="signature"><strong>Vittorio ADESSO</strong><span>DSI · IA y Automatización | IMA
           Ibérica</span><span>Centro de Formación · Guía principal · v1.1</span></div>
     </footer>
@@ -3167,9 +3194,9 @@
     const topBtn = document.getElementById('topBtn');
     window.addEventListener('scroll', () => {
       topBtn.classList.toggle('show', window.scrollY > 600);
-    }, {passive: true});
+    }, { passive: true });
     topBtn.addEventListener('click', () => {
-      window.scrollTo({top: 0, behavior: 'smooth'});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     ['bloque1', 'bloque2', 'bloque3', 'bloque4', 'bloque5', 'bloque6'].forEach(id => {
@@ -3178,7 +3205,7 @@
       if (section && pill) {
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(e => pill.classList.toggle('active', e.isIntersecting));
-        }, {rootMargin: '-120px 0px -70% 0px'});
+        }, { rootMargin: '-120px 0px -70% 0px' });
         obs.observe(section);
       }
     });
@@ -3190,10 +3217,23 @@
           const original = btn.textContent;
           btn.textContent = '¡Copiado!';
           btn.classList.add('copied');
-          setTimeout(() => {btn.textContent = original; btn.classList.remove('copied');}, 1800);
+          setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
         }).catch(() => {
           btn.textContent = 'Selecciona y copia';
         });
+      });
+    });
+
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
       });
     });
   </script>

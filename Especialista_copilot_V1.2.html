@@ -840,6 +840,34 @@
         padding: 20px
       }
     }
+
+    
+    #backToTop {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent, #6366f1);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #backToTop:hover {
+      transform: translateY(-4px);
+    }
   </style>
 </head>
 
@@ -853,7 +881,7 @@
   </header>
 
   <div class="wrap">
-
+<button id="backToTop">↑</button>
     <!-- HERO -->
     <header class="hero">
       <span class="kicker">Centro de Formación · Ruta avanzada</span>
@@ -1191,7 +1219,22 @@
     </footer>
 
   </div>
-  <script>const b = document.getElementById('tema'); b.hidden = false; b.addEventListener('click', () => {const root = document.documentElement; const dark = root.dataset.theme !== 'dark'; root.dataset.theme = dark ? 'dark' : 'light'; b.textContent = dark ? 'Activar modo claro' : 'Activar modo oscuro';});</script>
+  <script>const b = document.getElementById('tema'); b.hidden = false; b.addEventListener('click', () => {const root = document.documentElement; const dark = root.dataset.theme !== 'dark'; root.dataset.theme = dark ? 'dark' : 'light'; b.textContent = dark ? 'Activar modo claro' : 'Activar modo oscuro';});
+
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+  </script>
 </body>
 
 </html>
