@@ -295,6 +295,33 @@
                 break-inside: avoid
             }
         }
+
+        #backToTop {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent, #6366f1);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        #backToTop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #backToTop:hover {
+            transform: translateY(-4px);
+        }
     </style>
 </head>
 
@@ -313,6 +340,9 @@
             <p>Elige una tarea que ya haces, prueba una instrucción en Microsoft 365 Copilot y comprueba si el resultado
                 te sirve. No necesitas completar la Ruta avanzada.</p>
         </header>
+        <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
+            ↑
+        </button>
         <section aria-labelledby="paso1">
             <h2 id="paso1">1. Elige una tarea habitual</h2>
             <p>Usa un hilo, unas notas o un mensaje que ya tengas permiso para usar en Copilot. Si no tienes un caso
@@ -378,7 +408,7 @@
     <script>
         const toggle = document.getElementById('theme');
         toggle.hidden = false;
-        toggle.addEventListener('click', () => {const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; toggle.textContent = dark ? 'Activar modo claro' : 'Activar modo oscuro';});
+        toggle.addEventListener('click', () => { const dark = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = dark ? 'dark' : 'light'; toggle.textContent = dark ? 'Activar modo claro' : 'Activar modo oscuro'; });
         const status = document.getElementById('status');
         for (const button of document.querySelectorAll('[data-prompt]')) {
             button.hidden = false;
@@ -386,13 +416,25 @@
                 const prompt = document.getElementById(button.dataset.prompt);
                 clearTimeout(button.resetLabel);
                 let message = '';
-                try {await navigator.clipboard.writeText(prompt.textContent); message = 'Instrucción copiada';}
-                catch {const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(prompt); selection.removeAllRanges(); selection.addRange(range); message = 'Texto seleccionado. Copia manualmente.';}
+                try { await navigator.clipboard.writeText(prompt.textContent); message = 'Instrucción copiada'; }
+                catch { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(prompt); selection.removeAllRanges(); selection.addRange(range); message = 'Texto seleccionado. Copia manualmente.'; }
                 status.textContent = message;
                 button.textContent = message;
-                button.resetLabel = setTimeout(() => {button.textContent = 'Copiar instrucción';}, 3000);
+                button.resetLabel = setTimeout(() => { button.textContent = 'Copiar instrucción'; }, 3000);
             });
         }
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
     </script>
 </body>
 
