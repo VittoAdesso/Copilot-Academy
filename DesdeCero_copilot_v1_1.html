@@ -1428,6 +1428,26 @@
         min-width: 0
       }
     }
+
+    .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin: 15px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  transition: .2s;
+}
+
+.back-home:hover {
+  transform: translateX(-3px);
+  border-color: var(--accent);
+}
   </style>
 </head>
 
@@ -1444,6 +1464,9 @@
       <div class="top-actions"><button type="button" class="theme-btn" id="themeToggle" aria-label="Tema oscuro"
           aria-pressed="true" title="Cambiar tema claro u oscuro">🌙</button></div>
     </div>
+    <a href="index.html" class="back-home">
+  ← Volver al inicio
+</a>
   </div>
 
   <div class="source-strip">

@@ -1006,6 +1006,33 @@
       font-size: .82rem;
       color: var(--muted);
     }
+
+    #backToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent, #6366f1);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#backToTop:hover {
+  transform: translateY(-4px);
+}
   </style>
 </head>
 
@@ -1019,6 +1046,9 @@
           </svg></span><span class="brand-copy"><strong>IMA Ibérica</strong><span>DSI · IA y
             Automatización</span></span></div>
       <button type="button" class="theme" id="theme" aria-pressed="false" hidden>Tema oscuro</button>
+      <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
+  ↑
+</button>
     </div>
   </header>
   <main class="wrap" id="contenido">
@@ -1392,6 +1422,19 @@
       try {document.execCommand('copy'); callback();} catch { }
       document.body.removeChild(ta);
     }
+
+    const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 300);
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
   </script>
 </body>
 

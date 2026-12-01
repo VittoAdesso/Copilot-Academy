@@ -868,6 +868,26 @@
     #backToTop:hover {
       transform: translateY(-4px);
     }
+
+    .back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin: 15px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  transition: .2s;
+}
+
+.back-home:hover {
+  transform: translateX(-3px);
+  border-color: var(--accent);
+}
   </style>
 </head>
 
@@ -878,7 +898,12 @@
       <nav class="actions" aria-label="Navegación"><button type="button" class="pill" id="tema" hidden>Activar modo
           oscuro</button></nav>
     </div>
+      <a href="index.html" class="back-home">
+  ← Volver al inicio
+</a>
   </header>
+
+
 
   <div class="wrap">
 <button id="backToTop">↑</button>
