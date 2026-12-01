@@ -322,6 +322,26 @@
         #backToTop:hover {
             transform: translateY(-4px);
         }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            margin: 15px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .back-home:hover {
+            transform: translateX(-3px);
+            border-color: var(--accent);
+        }
     </style>
 </head>
 
@@ -343,6 +363,10 @@
         <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
             ↑
         </button>
+
+        <a href="index.html" class="back-home">
+            ← Volver al inicio
+        </a>
         <section aria-labelledby="paso1">
             <h2 id="paso1">1. Elige una tarea habitual</h2>
             <p>Usa un hilo, unas notas o un mensaje que ya tengas permiso para usar en Copilot. Si no tienes un caso
