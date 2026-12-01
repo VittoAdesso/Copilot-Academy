@@ -4,7 +4,7 @@ Portal web autocontenido diseñado para guiar a los equipos de **IMA Ibérica** 
 
 **Área responsable:** DSI · IA y Automatización  
 **Autor:** Vittorio ADESSO  
-**Versión actual:** 1.8
+**Versión actual:** 1.9
 
 ---
 
