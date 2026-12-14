@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Guías de formación digital para todas las áreas de IMA Ibérica.">
   <title>Centro de Formación Copilot | IMA Ibérica</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2315161c'/%3E%3Cg transform='translate(6 6)' fill='none' stroke='%23d9c9ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13'/%3E%3C/g%3E%3C/svg%3E">
+  <!-- Favicon actualizado con el isotipo geométrico de IMA Ibérica -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2315161c'/%3E%3Ccircle cx='19.5' cy='12.5' r='5.5' fill='%23d9c9ff'/%3E%3Cpath d='M13 12L7 25h6.5l3.2-6.5A7.2 7.2 0 0 1 13 12Zm4.8 7.2L15 25h3.2l2.8-5.6c-1 .2-2.1.1-3.2-.2Zm7.4-6.8a7.2 7.2 0 0 1-3 6.3L19.4 25h5.2l2.6-5.2c.8-1.6.4-3.8-2-7.4Z' fill='%23d9c9ff'/%3E%3C/svg%3E">
   <script>
     try {const mode = localStorage.getItem('ima-formacion-theme'); if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;} catch { }
   </script>
@@ -26,7 +27,9 @@
       --hero-accent: #ffb56e;
       --shadow: 0 12px 32px #2719080b;
       --green: #00695a;
-      --violet: #623b91
+      --violet: #623b91;
+      /* Color corporativo pizarra del logo de IMA Ibérica */
+      --ima-brand: #556677;
     }
 
     :root[data-theme=dark] {
@@ -41,7 +44,9 @@
       --hero: #2b1d13;
       --shadow: none;
       --green: #77dbbf;
-      --violet: #d9b8ff
+      --violet: #d9b8ff;
+      /* Color blanco suave para el logo en modo oscuro */
+      --ima-brand: #f5f2ff;
     }
 
     *,
@@ -116,33 +121,56 @@
     }
 
     .top .wrap {
-      min-height: 72px;
+      min-height: 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px
+      gap: 16px
     }
 
+    /* ========================================================================= */
+    /* ESTILOS DEL LOGOTIPO CORPORATIVO IMA IBÉRICA EN CABECERA, HERO Y PIE      */
+    /* ========================================================================= */
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 750
+      font-weight: 750;
+      text-decoration: none;
+      color: inherit;
     }
 
     .mark {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: grid;
       place-items: center;
       background: var(--hero);
-      color: var(--hero-accent)
+      color: var(--hero-accent);
+      flex-shrink: 0;
     }
 
     .mark svg {
-      width: 23px;
-      height: 23px
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+      line-height: 1.3;
+    }
+
+    .brand-copy strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: .77rem;
+      font-weight: 600;
     }
 
     .theme {
@@ -154,7 +182,8 @@
       padding: 8px 14px;
       min-height: 44px;
       font-size: .86rem;
-      font-weight: 650
+      font-weight: 650;
+      flex-shrink: 0;
     }
 
     .hero {
@@ -176,6 +205,52 @@
       inset: 0;
       background: repeating-radial-gradient(circle at 105% 110%, transparent 0 36px, #ffbe7b15 37px 38px, transparent 39px 58px);
       pointer-events: none
+    }
+
+    /* Distribución del Hero con logotipo oficial blanco a la derecha */
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(24px, 4vw, 56px);
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-brand {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ima-logo-hero {
+      width: clamp(230px, 25vw, 340px);
+      aspect-ratio: 480 / 156;
+      height: auto;
+      display: block;
+      color: #ffffff;
+    }
+
+    @media(max-width: 860px) {
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-brand {
+        padding: 12px 16px;
+        border-radius: 12px;
+      }
+      .ima-logo-hero {
+        width: 230px;
+      }
     }
 
     .eyebrow {
@@ -334,15 +409,48 @@
     .foot {
       border-top: 1px solid var(--line);
       color: var(--muted);
-      padding: 20px 0 27px;
+      padding: 22px 0 28px;
       font-size: .84rem
     }
 
     .foot .wrap {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ima-logo-footer {
+      height: 32px;
+      aspect-ratio: 480 / 156;
+      width: auto;
+      display: block;
+      color: var(--ima-brand);
+      opacity: 0.9;
+    }
+
+    .footer-sign {
+      display: grid;
+      gap: 2px;
+      line-height: 1.35
+    }
+
+    .footer-sign span {
+      color: var(--muted);
+      font-size: .77rem
+    }
+
+    .footer-sign strong {
+      color: var(--text);
+      font-size: .95rem
     }
 
     @media(max-width:850px) {
@@ -359,6 +467,12 @@
       }
     }
 
+    @media(max-width:560px) {
+      .brand-copy span {
+        font-size: .71rem;
+      }
+    }
+
     @media(max-width:440px) {
       .wrap {
         width: calc(100% - 32px)
@@ -371,58 +485,6 @@
 
       .catalog {
         padding: 30px 0 38px
-      }
-    }
-
-    .mark {
-      flex-shrink: 0
-    }
-
-    .brand-copy,
-    .footer-sign {
-      display: grid;
-      gap: 2px;
-      line-height: 1.35
-    }
-
-    .brand-copy span,
-    .footer-sign span {
-      color: var(--muted);
-      font-size: .77rem
-    }
-
-    .brand-copy span {
-      font-weight: 600
-    }
-
-    .footer-sign strong {
-      color: var(--text);
-      font-size: .95rem
-    }
-
-    .foot .wrap {
-      align-items: center
-    }
-
-    .theme {
-      flex-shrink: 0
-    }
-
-    @media(max-width:380px) {
-      .top .wrap {
-        gap: 8px
-      }
-
-      .brand {
-        gap: 8px
-      }
-
-      .theme {
-        padding-inline: 9px
-      }
-
-      .brand-copy span {
-        font-size: .71rem
       }
     }
 
@@ -598,7 +660,8 @@
       --green: #404ebe;
       --violet: #8e2c76;
       --shadow: 0 12px 32px #38156a0d;
-      --copilot-gradient: linear-gradient(100deg, #12b6c9 0%, #2f6bf6 34%, #7c4dff 64%, #ec4899 100%)
+      --copilot-gradient: linear-gradient(100deg, #12b6c9 0%, #2f6bf6 34%, #7c4dff 64%, #ec4899 100%);
+      --ima-brand: #556677;
     }
 
     :root[data-theme=dark] {
@@ -612,7 +675,8 @@
       --hero: #15161c;
       --green: #aab8ff;
       --violet: #f6afe7;
-      --shadow: none
+      --shadow: none;
+      --ima-brand: #ffffff;
     }
 
     .top::before {
@@ -620,11 +684,6 @@
       display: block;
       height: 5px;
       background: var(--copilot-gradient)
-    }
-
-    .mark {
-      background: var(--hero);
-      color: var(--hero-accent)
     }
 
     .hero {
@@ -1008,56 +1067,107 @@
     }
 
     #backToTop {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 46px;
-  height: 46px;
-  border: none;
-  border-radius: 50%;
-  background: var(--accent, #6366f1);
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .3s ease, transform .3s ease;
-}
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--bg);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, transform .3s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+    }
 
-#backToTop.visible {
-  opacity: 1;
-  visibility: visible;
-}
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+    }
 
-#backToTop:hover {
-  transform: translateY(-4px);
-}
+    #backToTop:hover {
+      transform: translateY(-4px);
+    }
   </style>
 </head>
 
 <body>
+  <!-- Definición reutilizable del logotipo oficial de IMA Ibérica en SVG vectorial -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ima-iberica-logo" viewBox="0 0 480 156">
+        <!-- Isotipo (Esfera y trazos dinámicos) -->
+        <circle cx="80" cy="36" r="24" fill="currentColor" />
+        <path d="M53 33 L10 92 H46 L68 62 A29 29 0 0 1 53 33 Z" fill="currentColor" />
+        <path d="M72 64 L52 92 H67 L87 64 A29 29 0 0 1 72 64 Z" fill="currentColor" />
+        <path d="M107 32 A29 29 0 0 1 92 63 L72 92 H97 L116 66 C122 57 120 45 107 32 Z" fill="currentColor" />
+
+        <!-- Tipografía IMA IBERICA -->
+        <g fill="currentColor" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="1.5">
+          <text x="142" y="42" font-size="31">IMA IBERICA</text>
+          <text x="140" y="92" font-size="48" letter-spacing="1">ASISTENCIA</text>
+        </g>
+
+        <!-- Línea inferior y firma Grupo IMA -->
+        <line x1="10" y1="126" x2="320" y2="126" stroke="currentColor" stroke-width="2.5" />
+        <text x="330" y="135" fill="currentColor" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="25" font-weight="400">
+          Grupo <tspan font-weight="800">IMA</tspan>
+        </text>
+      </symbol>
+
+      <!-- Solo el isotipo para marca de agua decorativa -->
+      <symbol id="ima-isotipo" viewBox="0 0 130 100">
+        <circle cx="80" cy="36" r="24" fill="currentColor" />
+        <path d="M53 33 L10 92 H46 L68 62 A29 29 0 0 1 53 33 Z" fill="currentColor" />
+        <path d="M72 64 L52 92 H67 L87 64 A29 29 0 0 1 72 64 Z" fill="currentColor" />
+        <path d="M107 32 A29 29 0 0 1 92 63 L72 92 H97 L116 66 C122 57 120 45 107 32 Z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip" href="#contenido">Ir al contenido</a>
   <header class="top">
     <div class="wrap">
-      <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13" />
-          </svg></span><span class="brand-copy"><strong>IMA Ibérica</strong><span>DSI · IA y
-            Automatización</span></span></div>
+      <div class="brand">
+        <!-- Isotipo compacto en cabecera (limpio y legible en cualquier pantalla) -->
+        <span class="mark" aria-hidden="true">
+          <svg><use href="#ima-isotipo" /></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>IMA Ibérica</strong>
+          <span>DSI · IA y Automatización</span>
+        </span>
+      </div>
       <button type="button" class="theme" id="theme" aria-pressed="false" hidden>Tema oscuro</button>
-      <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
-  ↑
-</button>
     </div>
   </header>
+
+  <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
+
   <main class="wrap" id="contenido">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Formación digital para todas las áreas</p>
-      <h1 id="page-title">Centro de <span>Formación</span></h1>
-      <p class="lead">Guías para aprender a tu ritmo y aplicar lo aprendido en tu trabajo diario. Elige el recurso que
-        mejor se adapte a lo que necesitas hoy.</p>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">Formación digital para todas las áreas</p>
+          <h1 id="page-title">Centro de <span>Formación</span></h1>
+          <p class="lead">Guías para aprender a tu ritmo y aplicar lo aprendido en tu trabajo diario. Elige el recurso que
+            mejor se adapte a lo que necesitas hoy.</p>
+        </div>
+        <!-- Logotipo completo en blanco puro sobre el fondo oscuro del Hero -->
+        <div class="hero-brand">
+          <svg class="ima-logo-hero" role="img" aria-label="IMA Ibérica Asistencia - Grupo IMA">
+            <use href="#ima-iberica-logo" />
+          </svg>
+        </div>
+      </div>
     </section>
+
     <section class="catalog" aria-labelledby="catalog-title">
       <p class="eyebrow">Ruta de aprendizaje</p>
       <h2 id="catalog-title">Microsoft 365 Copilot</h2>
@@ -1082,7 +1192,7 @@
 
       <p class="tab-note" id="new-tab">Las guías detalladas se abren en una pestaña nueva.</p>
 
-      <!-- Catálogo: Solo las dos rutas principales (sin repetir la Guía rápida) -->
+      <!-- Catálogo: Solo las dos rutas principales -->
       <div class="grid">
         <article class="card base" aria-labelledby="guide-01">
           <div class="card-top"><span class="number" aria-hidden="true">01</span><span class="level">Guía
@@ -1130,13 +1240,22 @@
 
   <footer class="foot">
     <div class="wrap">
-      <div class="footer-sign"><strong>Vittorio ADESSO</strong><span>DSI · IA y Automatización | IMA Ibérica</span>
-      </div><span>Centro de Formación · Versión 1.9</span>
+      <div class="footer-left">
+        <svg class="ima-logo-footer" role="img" aria-label="IMA Ibérica">
+          <use href="#ima-iberica-logo" />
+        </svg>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="footer-sign">
+          <strong>Vittorio ADESSO</strong>
+          <span>DSI · IA y Automatización | IMA Ibérica</span>
+        </div>
+      </div>
+      <span>Centro de Formación · Versión 1.9</span>
     </div>
   </footer>
 
   <!-- ======================================================================= -->
-  <!-- MODAL INTERACTIVO: GUÍA RÁPIDA DE COPILOT (Sustituye archivo fantasma)  -->
+  <!-- MODAL INTERACTIVO: GUÍA RÁPIDA DE COPILOT                               -->
   <!-- ======================================================================= -->
   <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
     <div class="guide-dialog">
@@ -1368,17 +1487,14 @@
       if (lastFocusedElement) lastFocusedElement.focus();
     }
 
-    // Botones que abren la guía ("¿Por dónde empiezo?" y tarjeta 01)
     document.querySelectorAll('[data-open-guide]').forEach(btn => {
       btn.addEventListener('click', () => openGuideModal(btn.dataset.openGuide));
     });
 
-    // Cambio de pestañas
     tabButtons.forEach(btn => {
       btn.addEventListener('click', () => selectGuideTab(btn.dataset.tab));
     });
 
-    // Cerrar modal
     closeGuideBtn.addEventListener('click', closeGuideModal);
     doneGuideBtn.addEventListener('click', closeGuideModal);
     guideModal.addEventListener('click', (e) => {
@@ -1388,7 +1504,7 @@
       if (e.key === 'Escape' && !guideModal.hidden) closeGuideModal();
     });
 
-    // Copiar prompts al portapapeles (con fallback seguro)
+    // Copiar prompts al portapapeles
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => {
         const targetId = btn.dataset.copy;
@@ -1423,18 +1539,17 @@
       document.body.removeChild(ta);
     }
 
+    // 3. Botón volver arriba
     const backToTop = document.getElementById('backToTop');
-
-window.addEventListener('scroll', () => {
-  backToTop.classList.toggle('visible', window.scrollY > 300);
-});
-
-backToTop.addEventListener('click', () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-});
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
   </script>
 </body>
 
